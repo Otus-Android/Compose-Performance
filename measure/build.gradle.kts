@@ -37,11 +37,26 @@ android {
     }
 }
 
+// Checks whether adb sees at least one online device or emulator.
+// providers.exec makes the result a configuration cache input, so the check reruns on every build.
+val hasConnectedDevice: Boolean = providers.exec {
+    commandLine(androidComponents.sdkComponents.adb.get().asFile.absolutePath, "devices")
+    isIgnoreExitValue = true
+}.standardOutput.asText.get()
+    .lines()
+    .drop(1) // "List of devices attached"
+    .any { it.trim().split(Regex("\\s+")).getOrNull(1) == "device" } // skips offline/unauthorized
+
 // This is the configuration block for the Baseline Profile plugin.
-// You can specify to run the generators on a managed devices or connected devices.
+// Generators run on a connected device if there is one,
+// otherwise Gradle creates and starts the pixel6Api33 managed device.
 baselineProfile {
-    managedDevices += "pixel6Api33"
-    useConnectedDevices = true
+    if (hasConnectedDevice) {
+        useConnectedDevices = true
+    } else {
+        managedDevices += "pixel6Api33"
+        useConnectedDevices = false
+    }
 }
 
 dependencies {
