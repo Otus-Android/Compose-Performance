@@ -1,0 +1,6 @@
+# Pick the currently connected emulator (run this first):
+# export ANDROID_SERIAL=$(adb devices | awk '/^emulator-.*\tdevice$/{print $1; exit}')
+
+# ./gradlew :app:generateReleaseBaselineProfile
+
+# ./gradlew :measure:connectedBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=ru.otus.compose.perf.measure.MenuScreenBenchmark
