@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
@@ -19,12 +18,16 @@ android {
         }
     }
     namespace = "ru.otus.compose.perf"
-    compileSdk = 35
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "ru.otus.compose.perf"
-        minSdk = 24
-        targetSdk = 35
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -50,9 +53,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
     buildFeatures {
         compose = true
     }
@@ -64,7 +64,7 @@ android {
 }
 
 composeCompiler {
-    enableStrongSkippingMode = true
+    // Strong skipping is enabled by default since Kotlin 2.0.20
 //    stabilityConfigurationFile = project.rootDir.resolve("stability_config.conf")
 }
 
@@ -96,11 +96,12 @@ dependencies {
 
     // Dagger Hilt
     ksp(libs.hilt.compiler)
+    // Hilt bundles an older kotlin-metadata-jvm that cannot read Kotlin 2.5 metadata
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.hilt.android)
 
     // Hilt Jetpack components
-    implementation(libs.androidx.hilt.navigation.compose)
-    //implementation(libs.androidx.hilt.lifecycle.viewmodel)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
@@ -124,7 +125,7 @@ dependencies {
     // Swipe to refresh
     implementation(libs.accompanist.swiperefresh)
 
-    implementation("androidx.compose.runtime:runtime-tracing:1.0.0-beta01")
+    implementation(libs.androidx.compose.runtime.tracing)
 
     baselineProfile(project(":measure"))
 

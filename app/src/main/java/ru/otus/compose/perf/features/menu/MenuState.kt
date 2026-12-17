@@ -8,7 +8,7 @@ data class MenuState(
     data class MenuItem(
         val id: String,
         val name: String,
-        val dateAdded: kotlinx.datetime.Instant,
+        val dateAdded: kotlin.time.Instant,
         val image: String,
         val ingredients: ImmutableList<Ingredient>
     )

@@ -10,7 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import ru.otus.compose.perf.features.menu.MenuState
 import ru.otus.compose.perf.features.menu.MenuState.Ingredient
 import java.util.UUID

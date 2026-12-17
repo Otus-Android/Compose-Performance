@@ -43,11 +43,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.tracing.trace
 import coil.compose.AsyncImage
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 import ru.otus.compose.perf.R
 import ru.otus.compose.perf.features.CommonViewModel
@@ -203,8 +204,8 @@ fun ItemIngredient(ingredient: Ingredient) = trace("ItemIngredient") {
 
 fun Instant.format(timeZone: TimeZone): String = trace("Instant.format") {
     val dt = toLocalDateTime(timeZone)
-    val day = dt.dayOfMonth.toString().padStart(2, '0')
-    val month = dt.monthNumber.toString().padStart(2, '0')
+    val day = dt.day.toString().padStart(2, '0')
+    val month = dt.month.number.toString().padStart(2, '0')
     val year = dt.year.toString()
 
     "$day.$month.$year"
